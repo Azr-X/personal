@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ashar Shamsudheen — Enterprise Technology Architect</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0d0d;
+    --paper: #f5f2ec;
+    --accent: #1a3a2a;
+    --gold: #b8943a;
+    --muted: #6b6157;
+    --rule: rgba(13,13,13,0.12);
+    --green-soft: #2d5a3d;
+    --frappe: #1a3a2a;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Syne', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* HEADER */
+  header {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 80px 60px;
+    overflow: hidden;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .header-bg {
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 60% 60% at 80% 50%, rgba(26,58,42,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 80% at 10% 80%, rgba(184,148,58,0.06) 0%, transparent 60%);
+  }
+
+  .header-grid {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      linear-gradient(var(--rule) 1px, transparent 1px),
+      linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse 100% 100% at 50% 50%, black 30%, transparent 80%);
+  }
+
+  .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .eyebrow::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 7vw, 110px);
+    line-height: 0.95;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    max-width: 900px;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--green-soft);
+  }
+
+  .tagline {
+    margin-top: 36px;
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--muted);
+    max-width: 560px;
+    line-height: 1.7;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .header-meta {
+    margin-top: 60px;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border: 1px solid var(--ink);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: all 0.2s;
+    cursor: default;
+  }
+
+  .badge:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .badge.gold {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+  .badge.gold:hover {
+    background: var(--gold);
+    color: var(--paper);
+  }
+
+  .badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  /* SCROLL CUE */
+  .scroll-cue {
+    position: absolute;
+    bottom: 40px;
+    left: 80px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    animation: fadeUp 0.8s 0.5s ease both;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 60px;
+    background: var(--muted);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { transform: scaleY(1); opacity: 0.5; }
+    50% { transform: scaleY(0.5); opacity: 1; }
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 120px 80px;
+    border-bottom: 1px solid var(--rule);
+    position: relative;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 60px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+    max-width: 160px;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 4vw, 64px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 40px;
+  }
+
+  h2 em {
+    font-style: italic;
+    color: var(--green-soft);
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border: 1px solid var(--rule);
+    overflow: hidden;
+  }
+
+  .stat {
+    padding: 48px 40px;
+    border-right: 1px solid var(--rule);
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .stat:last-child { border-right: none; }
+
+  .stat:hover { background: rgba(13,13,13,0.03); }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 4vw, 64px);
+    font-weight: 900;
+    line-height: 1;
+    color: var(--accent);
+  }
+
+  .stat-label {
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .stat-sub {
+    margin-top: 4px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    opacity: 0.7;
+  }
+
+  /* EXPERTISE GRID */
+  .expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+  }
+
+  .exp-card {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 52px 44px;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .exp-card:hover {
+    transform: translateY(-4px);
+    z-index: 2;
+  }
+
+  .exp-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 0% 100%, rgba(184,148,58,0.15) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .exp-card:hover::before { opacity: 1; }
+
+  .exp-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    margin-bottom: 28px;
+  }
+
+  .exp-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+
+  .exp-desc {
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgba(245,242,236,0.65);
+    font-weight: 400;
+  }
+
+  .exp-tags {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    padding: 4px 12px;
+    border: 1px solid rgba(245,242,236,0.2);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(245,242,236,0.5);
+  }
+
+  /* CAREER TIMELINE */
+  .timeline {
+    margin-top: 60px;
+    position: relative;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 200px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--rule);
+  }
+
+  .tl-entry {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 0 60px;
+    padding: 48px 0;
+    border-bottom: 1px solid var(--rule);
+    position: relative;
+    transition: background 0.2s;
+  }
+
+  .tl-entry:hover { background: rgba(13,13,13,0.02); }
+
+  .tl-entry::before {
+    content: '';
+    position: absolute;
+    left: 196px;
+    top: 52px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--gold);
+  }
+
+  .tl-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    padding-top: 4px;
+    text-align: right;
+    padding-right: 24px;
+    line-height: 1.6;
+  }
+
+  .tl-company {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .tl-role {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .tl-detail {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--muted);
+    max-width: 560px;
+  }
+
+  .tl-kpmg .tl-company { color: var(--ink); }
+  .tl-kpmg .tl-date { font-weight: 500; color: var(--ink); }
+
+  /* FRAPPE SECTION */
+  .frappe-section {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .frappe-section .section-label { color: rgba(245,242,236,0.4); }
+  .frappe-section .section-label::after { background: rgba(245,242,236,0.1); }
+
+  .frappe-section h2 { color: var(--paper); }
+  .frappe-section h2 em { color: #6eb87a; }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    margin-top: 60px;
+    background: rgba(245,242,236,0.08);
+  }
+
+  .product-item {
+    background: var(--ink);
+    padding: 36px 32px;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s;
+    cursor: default;
+  }
+
+  .product-item:hover {
+    background: rgba(245,242,236,0.04);
+    border-bottom-color: var(--gold);
+  }
+
+  .product-icon {
+    font-size: 24px;
+    margin-bottom: 16px;
+  }
+
+  .product-name {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--paper);
+  }
+
+  .product-desc {
+    margin-top: 6px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: rgba(245,242,236,0.4);
+    line-height: 1.5;
+  }
+
+  /* PARTNERS */
+  .partner-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 48px;
+  }
+
+  .partner-badge {
+    padding: 12px 24px;
+    border: 1px solid var(--rule);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    transition: all 0.2s;
+    cursor: default;
+  }
+
+  .partner-badge:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(26,58,42,0.04);
+  }
+
+  /* QUOTE SECTION */
+  .quote-section {
+    background: var(--accent);
+    color: var(--paper);
+    padding: 120px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .quote-section::before {
+    content: '"';
+    position: absolute;
+    top: -40px;
+    left: 60px;
+    font-family: 'Playfair Display', serif;
+    font-size: 400px;
+    color: rgba(245,242,236,0.04);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 3vw, 44px);
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.4;
+    max-width: 900px;
+    position: relative;
+    z-index: 1;
+  }
+
+  blockquote cite {
+    display: block;
+    margin-top: 32px;
+    font-style: normal;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(245,242,236,0.5);
+  }
+
+  /* CONTACT */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-top: 60px;
+  }
+
+  .contact-item {
+    padding: 48px 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .contact-type {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .contact-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.2s;
+    display: inline-block;
+    padding-bottom: 2px;
+  }
+
+  .contact-value:hover { border-bottom-color: var(--gold); }
+
+  /* FOOTER */
+  footer {
+    padding: 48px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    border-top: 1px solid var(--rule);
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+
+  /* PARTNER RIBBON */
+  .partner-ribbon {
+    background: var(--gold);
+    padding: 16px 80px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .ribbon-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--paper);
+    white-space: nowrap;
+    font-weight: 500;
+  }
+
+  .ribbon-scroll {
+    display: flex;
+    gap: 48px;
+    animation: ribbonScroll 20s linear infinite;
+    white-space: nowrap;
+  }
+
+  .ribbon-item {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(13,13,13,0.6);
+    font-weight: 500;
+  }
+
+  @keyframes ribbonScroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* KPMG HIGHLIGHT */
+  .kpmg-strip {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 20px;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    margin-bottom: 32px;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    header, section, footer { padding-left: 40px; padding-right: 40px; }
+    .quote-section { padding: 80px 40px; }
+    .partner-ribbon { padding-left: 40px; }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    .stats-bar .stat:nth-child(2) { border-right: none; }
+    .stats-bar .stat:nth-child(3) { border-top: 1px solid var(--rule); }
+    .stats-bar .stat:nth-child(4) { border-top: 1px solid var(--rule); border-right: none; }
+    .expertise-grid { grid-template-columns: repeat(2, 1fr); }
+    .product-grid { grid-template-columns: repeat(2, 1fr); }
+    .timeline::before { left: 140px; }
+    .tl-entry { grid-template-columns: 140px 1fr; gap: 0 40px; }
+    .tl-entry::before { left: 136px; }
+    .scroll-cue { left: 40px; }
+  }
+
+  @media (max-width: 768px) {
+    header, section, footer { padding-left: 24px; padding-right: 24px; }
+    .quote-section { padding: 60px 24px; }
+    .partner-ribbon { padding-left: 24px; }
+    .expertise-grid { grid-template-columns: 1fr; }
+    .product-grid { grid-template-columns: repeat(2, 1fr); }
+    .stats-bar { grid-template-columns: 1fr 1fr; }
+    .timeline::before { display: none; }
+    .tl-entry { grid-template-columns: 1fr; gap: 8px; }
+    .tl-entry::before { display: none; }
+    .tl-date { text-align: left; padding-right: 0; padding-top: 0; }
+    .contact-grid { grid-template-columns: 1fr; gap: 0; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+    .scroll-cue { display: none; }
+    .header-meta { gap: 12px; }
+    .partner-ribbon { padding: 12px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-bg"></div>
+  <div class="header-grid"></div>
+
+  <div class="eyebrow">
+    <span>Enterprise Technology Architect</span>
+    <span style="opacity:0.4">·</span>
+    <span>ERP Strategist</span>
+    <span style="opacity:0.4">·</span>
+    <span>AI Integration Lead</span>
+  </div>
+
+  <h1>Ashar<br><em>Shamsudheen</em></h1>
+
+  <p class="tagline">
+    Building enterprise-grade open source ecosystems — from the ground up. Combining decade-long audit discipline with cutting-edge Frappe architecture.
+  </p>
+
+  <div class="header-meta">
+    <span class="badge gold"><span class="badge-dot"></span>Frappe / ERPNext Specialist</span>
+    <span class="badge"><span class="badge-dot"></span>ERPNext Certified</span>
+    <span class="badge"><span class="badge-dot"></span>KPMG Alumni</span>
+    <span class="badge"><span class="badge-dot"></span>CMA Australia</span>
+  </div>
+
+  <div class="scroll-cue">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</header>
+
+<!-- PARTNER RIBBON -->
+<div class="partner-ribbon">
+  <span class="ribbon-label">Frappe Partner Network —</span>
+  <div class="ribbon-scroll">
+    <span class="ribbon-item">ERPNext</span>
+    <span class="ribbon-item">Frappe Framework</span>
+    <span class="ribbon-item">Frappe HR</span>
+    <span class="ribbon-item">Frappe CRM</span>
+    <span class="ribbon-item">Frappe Insights</span>
+    <span class="ribbon-item">Frappe Cloud</span>
+    <span class="ribbon-item">Frappe Helpdesk</span>
+    <span class="ribbon-item">Frappe Builder</span>
+    <span class="ribbon-item">Frappe LMS</span>
+    <span class="ribbon-item">ERPNext</span>
+    <span class="ribbon-item">Frappe Framework</span>
+    <span class="ribbon-item">Frappe HR</span>
+    <span class="ribbon-item">Frappe CRM</span>
+    <span class="ribbon-item">Frappe Insights</span>
+    <span class="ribbon-item">Frappe Cloud</span>
+    <span class="ribbon-item">Frappe Helpdesk</span>
+    <span class="ribbon-item">Frappe Builder</span>
+    <span class="ribbon-item">Frappe LMS</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<section style="padding-top: 100px; padding-bottom: 0; border-bottom: none;">
+  <div class="section-label reveal">By the numbers</div>
+  <div class="stats-bar reveal">
+    <div class="stat">
+      <div class="stat-num">10+</div>
+      <div class="stat-label">Years Experience</div>
+      <div class="stat-sub">Since KPMG · Internal Audit</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">30+</div>
+      <div class="stat-label">Entities Transformed</div>
+      <div class="stat-sub">ERP · BI · Digital Transformation</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">3-in-1</div>
+      <div class="stat-label">Core Capabilities</div>
+      <div class="stat-sub">ERP · Mobile · AI Agents</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Open Source First</div>
+      <div class="stat-sub">Frappe / ERPNext Ecosystem</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section style="padding-top: 120px;">
+  <div class="section-label reveal">What I do</div>
+  <h2 class="reveal">Enterprise capabilities,<br><em>open source principles.</em></h2>
+
+  <div class="expertise-grid">
+    <div class="exp-card reveal">
+      <div class="exp-num">01 —</div>
+      <div class="exp-title">ERP Architecture & Customization</div>
+      <div class="exp-desc">End-to-end ERPNext implementation, deep customization of doctypes, workflows, print formats, and reports. Designing systems that mirror real-world organizational complexity.</div>
+      <div class="exp-tags">
+        <span class="tag">ERPNext</span>
+        <span class="tag">Frappe Framework</span>
+        <span class="tag">Python</span>
+        <span class="tag">DocType Design</span>
+      </div>
+    </div>
+
+    <div class="exp-card reveal" style="transition-delay: 0.1s;">
+      <div class="exp-num">02 —</div>
+      <div class="exp-title">Mobile App Development</div>
+      <div class="exp-desc">Building mobile-first extensions of Frappe ecosystems — native apps and PWAs that connect field teams, automate approvals, and deliver real-time enterprise data on any device.</div>
+      <div class="exp-tags">
+        <span class="tag">Mobile</span>
+        <span class="tag">PWA</span>
+        <span class="tag">REST API</span>
+        <span class="tag">Cross-Platform</span>
+      </div>
+    </div>
+
+    <div class="exp-card reveal" style="transition-delay: 0.2s;">
+      <div class="exp-num">03 —</div>
+      <div class="exp-title">AI Agents & Automation</div>
+      <div class="exp-desc">Designing and deploying intelligent agents that integrate with Frappe backends — automating document processing, audit workflows, exception detection, and enterprise intelligence layers.</div>
+      <div class="exp-tags">
+        <span class="tag">AI Agents</span>
+        <span class="tag">LLM Integration</span>
+        <span class="tag">Automation</span>
+        <span class="tag">RAG</span>
+      </div>
+    </div>
+
+    <div class="exp-card reveal" style="transition-delay: 0.1s;">
+      <div class="exp-num">04 —</div>
+      <div class="exp-title">Internal Audit & Governance</div>
+      <div class="exp-desc">A decade of internal audit experience starting at KPMG provides a unique lens — building systems that are not just functional, but compliant, auditable, and governance-ready from day one.</div>
+      <div class="exp-tags">
+        <span class="tag">KPMG Alumni</span>
+        <span class="tag">IIA Standards</span>
+        <span class="tag">Risk</span>
+        <span class="tag">Compliance</span>
+      </div>
+    </div>
+
+    <div class="exp-card reveal" style="transition-delay: 0.2s;">
+      <div class="exp-num">05 —</div>
+      <div class="exp-title">Data Analytics & Business Intelligence</div>
+      <div class="exp-desc">Turning raw enterprise data into actionable intelligence. Building dashboards, KPI frameworks, and BI layers on top of Frappe — using Frappe Insights, Power BI, and custom reporting stacks to drive evidence-based decisions.</div>
+      <div class="exp-tags">
+        <span class="tag">Frappe Insights</span>
+        <span class="tag">Power BI</span>
+        <span class="tag">Dashboards</span>
+        <span class="tag">KPI Design</span>
+      </div>
+    </div>
+
+    <div class="exp-card reveal" style="transition-delay: 0.3s; background: var(--gold);">
+      <div class="exp-num" style="color: rgba(13,13,13,0.5);">06 —</div>
+      <div class="exp-title" style="color: var(--ink);">Digital Transformation</div>
+      <div class="exp-desc" style="color: rgba(13,13,13,0.65);">Leading end-to-end organizational digitization — replacing legacy processes with integrated, open-source platforms. Roadmap design, change management, and full delivery across finance, HR, compliance, and operations.</div>
+      <div class="exp-tags">
+        <div class="tag" style="border-color: rgba(13,13,13,0.25); color: rgba(13,13,13,0.5);">Roadmapping</div>
+        <div class="tag" style="border-color: rgba(13,13,13,0.25); color: rgba(13,13,13,0.5);">Change Management</div>
+        <div class="tag" style="border-color: rgba(13,13,13,0.25); color: rgba(13,13,13,0.5);">Open Source</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAREER TIMELINE -->
+<section>
+  <div class="section-label reveal">Career journey</div>
+  <h2 class="reveal">Audit rigor meets<br><em>engineering ambition.</em></h2>
+
+  <div class="timeline">
+    <div class="tl-entry tl-kpmg reveal">
+      <div class="tl-date">
+        2013 — 2018<br>
+        <span class="kpmg-strip" style="margin-top:8px; display:inline-block; padding: 4px 10px; font-size:9px;">KPMG</span>
+      </div>
+      <div>
+        <div class="tl-company">Big Four · Global Assurance</div>
+        <div class="tl-role">Internal Audit Professional</div>
+        <div class="tl-detail">Developed the foundational discipline at one of the world's leading professional services firms. Specialized in risk assessment, process auditing, and controls evaluation across diverse sectors — an experience that now directly informs how enterprise software is designed and governed.</div>
+      </div>
+    </div>
+
+    <div class="tl-entry reveal">
+      <div class="tl-date">2018 — 2022</div>
+      <div>
+        <div class="tl-company">Enterprise Technology</div>
+        <div class="tl-role">ERP Implementation Lead</div>
+        <div class="tl-detail">Transitioned into technology delivery — leading complex ERP deployments, driving data migration strategies, and customizing systems to match industry-specific workflows across finance, operations, and HR.</div>
+      </div>
+    </div>
+
+    <div class="tl-entry reveal">
+      <div class="tl-date">2022 — 2024</div>
+      <div>
+        <div class="tl-company">Frappe Ecosystem</div>
+        <div class="tl-role">Frappe Architect & Mobile Developer</div>
+        <div class="tl-detail">Deepened expertise in the Frappe/ERPNext stack — building custom apps, mobile frontends, and sophisticated automations. Became a Frappe Trusted Partner, delivering implementations that meet international standards.</div>
+      </div>
+    </div>
+
+    <div class="tl-entry reveal">
+      <div class="tl-date">2024 — Present</div>
+      <div>
+        <div class="tl-company">AI-Augmented Enterprise</div>
+        <div class="tl-role">AI Agents & Ecosystem Architect</div>
+        <div class="tl-detail">At the frontier — designing intelligent, AI-augmented enterprise systems. Building bespoke AI agents that integrate with Frappe backends to automate professional workflows, generate insights, and dramatically reduce manual overhead in compliance-heavy environments.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FRAPPE STACK -->
+<section class="frappe-section">
+  <div class="section-label reveal">Technology stack</div>
+  <h2 class="reveal">The complete<br><em>Frappe universe.</em></h2>
+
+  <p class="reveal" style="color: rgba(245,242,236,0.55); font-size: 16px; max-width: 600px; line-height: 1.7; margin-top: -20px; margin-bottom: 0;">
+    Deep hands-on experience across the full Frappe product suite — deployed, customized, and integrated for real organizational needs.
+  </p>
+
+  <div class="product-grid reveal">
+    <div class="product-item">
+      <div class="product-icon">⚡</div>
+      <div class="product-name">ERPNext</div>
+      <div class="product-desc">Full-suite ERP · Finance, HR, Supply Chain, Manufacturing</div>
+    </div>
+    <div class="product-item">
+      <div class="product-icon">🏗</div>
+      <div class="product-name">Frappe Framework</div>
+      <div class="product-desc">Low-code platform · Custom DocTypes, scripts, APIs</div>
+    </div>
+    <div class="product-item">
+      <div class="product-icon">👥</div>
+      <div class="product-name">Frappe HR</div>
+      <div class="product-desc">People ops · Payroll, Leave, Recruitment, Appraisals</div>
+    </div>
+    <div class="product-item">
+      <div class="product-icon">📊</div>
+      <div class="product-name">Frappe Insights</div>
+      <div class="product-desc">Data analytics · Dashboards, custom queries, reports</div>
+    </div>
+    <div class="product-item">
+      <div class="product-icon">💬</div>
+      <div class="product-name">Frappe CRM</div>
+      <div class="product-desc">Sales pipeline · Leads, deals, email integration</div>
+    </div>
+    <div class="product-item">
+      <div class="product-icon">🎓</div>
+      <div class="product-name">Frappe LMS</div>
+      <div class="product-desc">Learning management · Courses, certifications, batches</div>
+    </div>
+    <div class="product-item">
+      <div class="product-icon">🌐</div>
+      <div class="product-name">Frappe Builder</div>
+      <div class="product-desc">Website builder · No-code pages, landing pages</div>
+    </div>
+    <div class="product-item">
+      <div class="product-icon">☁️</div>
+      <div class="product-name">Frappe Cloud</div>
+      <div class="product-desc">Managed hosting · Auto-scaling, backups, monitoring</div>
+    </div>
+  </div>
+
+
+</section>
+
+<!-- QUOTE -->
+<div class="quote-section reveal">
+  <blockquote>
+    "The best enterprise systems are not built on expensive licenses — they're built on transparency, community, and the freedom to own your own data."
+    <cite>— Ashar Shamsudheen · Frappe Ecosystem Architect</cite>
+  </blockquote>
+</div>
+
+<!-- CONTACT -->
+<section>
+  <div class="section-label reveal">Get in touch</div>
+  <h2 class="reveal">Let's build<br><em>something remarkable.</em></h2>
+
+  <div class="contact-grid">
+    <div class="contact-item reveal">
+      <div class="contact-type">LinkedIn</div>
+      <a href="https://www.linkedin.com/in/asharshams/" target="_blank" class="contact-value">linkedin.com/in/asharshams</a>
+    </div>
+    <div class="contact-item reveal">
+      <div class="contact-type">Frappe / ERPNext</div>
+      <a href="https://frappe.io" target="_blank" class="contact-value">frappe.io ecosystem</a>
+    </div>
+    <div class="contact-item reveal">
+      <div class="contact-type">Expertise</div>
+      <p style="font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; margin-top: 4px; line-height: 1.4;">ERPNext · Mobile Dev · AI Agents · Internal Audit</p>
+    </div>
+    <div class="contact-item reveal">
+      <div class="contact-type">Background</div>
+      <p style="font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; margin-top: 4px; line-height: 1.4;">KPMG Alumni · ERPNext Specialist · CMA Australia</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Ashar Shamsudheen</div>
+  <span>Enterprise Technology Architect · ERP · AI · Analytics</span>
+  <span>© 2025</span>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
